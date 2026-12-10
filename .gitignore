@@ -1,0 +1,34 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# ---- 大体量、可再生成的中间数据 ----
+# 原始数据：公开可下载（命令见 data/README_DATA.md），不重复提交
+data/raw/
+# 缓存（由 src/data.py --prepare 重新生成）
+data/processed/
+# 逐样本预测（约 32 MB，由 src/train.py --run-all 重新生成）
+results/predictions/
+results/logs/
+results/tables/_make_tables_state.json
+
+# ---- LaTeX 中间产物（保留 paper.pdf 与 figures/）----
+paper/*.aux
+paper/*.log
+paper/*.bbl
+paper/*.blg
+paper/*.out
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.xdv
+paper/*.toc
+paper/*.synctex.gz
+
+# ---- 临时文件 ----
+.dsh-office-*/
+.leadcheck/
+*.tmp
+*.bak

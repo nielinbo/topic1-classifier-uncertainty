@@ -1,0 +1,370 @@
+{
+  "generated_at": "2026-12-10 21:21:31",
+  "note": "rank 1 = better; a reversal is flagged when each model wins at least one of accuracy/kappa/macro_f1/macro_ap in a given dataset x seed",
+  "metrics": [
+    "accuracy",
+    "kappa",
+    "macro_f1",
+    "macro_ap"
+  ],
+  "models": [
+    "logreg",
+    "mlp"
+  ],
+  "table4_columns": [
+    "dataset",
+    "seed",
+    "model",
+    "metric",
+    "value",
+    "rank"
+  ],
+  "by_dataset_seed": {
+    "fashion_mnist": {
+      "0": {
+        "available": true,
+        "winner": {
+          "accuracy": "mlp",
+          "kappa": "mlp",
+          "macro_f1": "mlp",
+          "macro_ap": "mlp"
+        },
+        "metrics_won": {
+          "logreg": [],
+          "mlp": [
+            "accuracy",
+            "kappa",
+            "macro_f1",
+            "macro_ap"
+          ],
+          "tie": []
+        },
+        "reversal": false,
+        "deltas_mlp_minus_logreg": {
+          "accuracy": 0.04500000000000004,
+          "kappa": 0.04999999999999993,
+          "macro_f1": 0.04506300105790617,
+          "macro_ap": 0.04385238046486073
+        }
+      },
+      "1": {
+        "available": true,
+        "winner": {
+          "accuracy": "mlp",
+          "kappa": "mlp",
+          "macro_f1": "mlp",
+          "macro_ap": "mlp"
+        },
+        "metrics_won": {
+          "logreg": [],
+          "mlp": [
+            "accuracy",
+            "kappa",
+            "macro_f1",
+            "macro_ap"
+          ],
+          "tie": []
+        },
+        "reversal": false,
+        "deltas_mlp_minus_logreg": {
+          "accuracy": 0.04400000000000004,
+          "kappa": 0.04888888888888876,
+          "macro_f1": 0.04584932868250746,
+          "macro_ap": 0.04262639787353073
+        }
+      },
+      "2": {
+        "available": true,
+        "winner": {
+          "accuracy": "mlp",
+          "kappa": "mlp",
+          "macro_f1": "mlp",
+          "macro_ap": "mlp"
+        },
+        "metrics_won": {
+          "logreg": [],
+          "mlp": [
+            "accuracy",
+            "kappa",
+            "macro_f1",
+            "macro_ap"
+          ],
+          "tie": []
+        },
+        "reversal": false,
+        "deltas_mlp_minus_logreg": {
+          "accuracy": 0.04700000000000004,
+          "kappa": 0.05222222222222217,
+          "macro_f1": 0.047617858074199604,
+          "macro_ap": 0.04597442055100087
+        }
+      },
+      "3": {
+        "available": true,
+        "winner": {
+          "accuracy": "mlp",
+          "kappa": "mlp",
+          "macro_f1": "mlp",
+          "macro_ap": "mlp"
+        },
+        "metrics_won": {
+          "logreg": [],
+          "mlp": [
+            "accuracy",
+            "kappa",
+            "macro_f1",
+            "macro_ap"
+          ],
+          "tie": []
+        },
+        "reversal": false,
+        "deltas_mlp_minus_logreg": {
+          "accuracy": 0.03620000000000001,
+          "kappa": 0.04022222222222227,
+          "macro_f1": 0.03602505359778441,
+          "macro_ap": 0.039365778653618455
+        }
+      },
+      "4": {
+        "available": true,
+        "winner": {
+          "accuracy": "mlp",
+          "kappa": "mlp",
+          "macro_f1": "mlp",
+          "macro_ap": "mlp"
+        },
+        "metrics_won": {
+          "logreg": [],
+          "mlp": [
+            "accuracy",
+            "kappa",
+            "macro_f1",
+            "macro_ap"
+          ],
+          "tie": []
+        },
+        "reversal": false,
+        "deltas_mlp_minus_logreg": {
+          "accuracy": 0.04800000000000004,
+          "kappa": 0.053333333333333455,
+          "macro_f1": 0.04799245950240694,
+          "macro_ap": 0.04496548238330089
+        }
+      }
+    },
+    "uci": {
+      "0": {
+        "available": true,
+        "winner": {
+          "accuracy": "mlp",
+          "kappa": "mlp",
+          "macro_f1": "mlp",
+          "macro_ap": "mlp"
+        },
+        "metrics_won": {
+          "logreg": [],
+          "mlp": [
+            "accuracy",
+            "kappa",
+            "macro_f1",
+            "macro_ap"
+          ],
+          "tie": []
+        },
+        "reversal": false,
+        "deltas_mlp_minus_logreg": {
+          "accuracy": 0.006333333333333413,
+          "kappa": 0.09657012102885765,
+          "macro_f1": 0.05869731974911463,
+          "macro_ap": 0.04138554536070593
+        }
+      },
+      "1": {
+        "available": true,
+        "winner": {
+          "accuracy": "mlp",
+          "kappa": "mlp",
+          "macro_f1": "mlp",
+          "macro_ap": "mlp"
+        },
+        "metrics_won": {
+          "logreg": [],
+          "mlp": [
+            "accuracy",
+            "kappa",
+            "macro_f1",
+            "macro_ap"
+          ],
+          "tie": []
+        },
+        "reversal": false,
+        "deltas_mlp_minus_logreg": {
+          "accuracy": 0.005833333333333246,
+          "kappa": 0.0906953647789206,
+          "macro_f1": 0.05494615418966542,
+          "macro_ap": 0.03995918449024849
+        }
+      },
+      "2": {
+        "available": true,
+        "winner": {
+          "accuracy": "mlp",
+          "kappa": "mlp",
+          "macro_f1": "mlp",
+          "macro_ap": "mlp"
+        },
+        "metrics_won": {
+          "logreg": [],
+          "mlp": [
+            "accuracy",
+            "kappa",
+            "macro_f1",
+            "macro_ap"
+          ],
+          "tie": []
+        },
+        "reversal": false,
+        "deltas_mlp_minus_logreg": {
+          "accuracy": 0.010166666666666657,
+          "kappa": 0.10868191839174157,
+          "macro_f1": 0.06547351184324479,
+          "macro_ap": 0.04026937614565773
+        }
+      },
+      "3": {
+        "available": true,
+        "winner": {
+          "accuracy": "mlp",
+          "kappa": "mlp",
+          "macro_f1": "mlp",
+          "macro_ap": "mlp"
+        },
+        "metrics_won": {
+          "logreg": [],
+          "mlp": [
+            "accuracy",
+            "kappa",
+            "macro_f1",
+            "macro_ap"
+          ],
+          "tie": []
+        },
+        "reversal": false,
+        "deltas_mlp_minus_logreg": {
+          "accuracy": 0.006333333333333302,
+          "kappa": 0.09214951797240856,
+          "macro_f1": 0.055750483537985174,
+          "macro_ap": 0.03840035118928109
+        }
+      },
+      "4": {
+        "available": true,
+        "winner": {
+          "accuracy": "mlp",
+          "kappa": "mlp",
+          "macro_f1": "mlp",
+          "macro_ap": "mlp"
+        },
+        "metrics_won": {
+          "logreg": [],
+          "mlp": [
+            "accuracy",
+            "kappa",
+            "macro_f1",
+            "macro_ap"
+          ],
+          "tie": []
+        },
+        "reversal": false,
+        "deltas_mlp_minus_logreg": {
+          "accuracy": 0.004833333333333356,
+          "kappa": 0.08197664956639517,
+          "macro_f1": 0.04984493006560575,
+          "macro_ap": 0.03945254267210008
+        }
+      }
+    }
+  },
+  "dataset_summary": {
+    "fashion_mnist": {
+      "seeds_available": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "reversal_seeds": [],
+      "reversal_count": 0,
+      "n_seeds": 5,
+      "winner_counts": {
+        "accuracy": {
+          "logreg": 0,
+          "mlp": 5,
+          "tie": 0
+        },
+        "kappa": {
+          "logreg": 0,
+          "mlp": 5,
+          "tie": 0
+        },
+        "macro_f1": {
+          "logreg": 0,
+          "mlp": 5,
+          "tie": 0
+        },
+        "macro_ap": {
+          "logreg": 0,
+          "mlp": 5,
+          "tie": 0
+        }
+      },
+      "direction_consistent": {
+        "accuracy": true,
+        "kappa": true,
+        "macro_f1": true,
+        "macro_ap": true
+      }
+    },
+    "uci": {
+      "seeds_available": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "reversal_seeds": [],
+      "reversal_count": 0,
+      "n_seeds": 5,
+      "winner_counts": {
+        "accuracy": {
+          "logreg": 0,
+          "mlp": 5,
+          "tie": 0
+        },
+        "kappa": {
+          "logreg": 0,
+          "mlp": 5,
+          "tie": 0
+        },
+        "macro_f1": {
+          "logreg": 0,
+          "mlp": 5,
+          "tie": 0
+        },
+        "macro_ap": {
+          "logreg": 0,
+          "mlp": 5,
+          "tie": 0
+        }
+      },
+      "direction_consistent": {
+        "accuracy": true,
+        "kappa": true,
+        "macro_f1": true,
+        "macro_ap": true
+      }
+    }
+  }
+}

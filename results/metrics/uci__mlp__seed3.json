@@ -1,0 +1,71 @@
+{
+  "dataset": "uci",
+  "model": "mlp",
+  "seed": 3,
+  "n_params": 4289,
+  "config": {
+    "arch": {
+      "hidden": [
+        64,
+        32
+      ]
+    },
+    "lr": 0.001,
+    "weight_decay": 0.0,
+    "batch_size": 256,
+    "max_epochs": 150,
+    "patience": 5,
+    "min_epochs": 3,
+    "optimizer": "adam"
+  },
+  "split_sha256": "c5aab6595396cb0d05b2aa0af4966b5cdff808a38ad7d91f68c47a2e3fea5797",
+  "n_test": 6000,
+  "val": {
+    "acc": 0.8203333333333334,
+    "loss": 0.4290255138079325,
+    "best_epoch": 21,
+    "epochs_run": 26
+  },
+  "metrics": {
+    "accuracy": 0.8163333333333334,
+    "macro_f1": 0.6845587801718191,
+    "macro_auc": 0.7697429605305278,
+    "macro_ap": 0.7169562839728182,
+    "kappa": 0.3775224603114081
+  },
+  "per_class": {
+    "No Default": {
+      "precision": 0.8430355427473583,
+      "recall": 0.9390113417504815,
+      "f1": 0.8884389552541,
+      "support": 4673
+    },
+    "Default": {
+      "precision": 0.6415094339622641,
+      "recall": 0.38432554634513943,
+      "f1": 0.4806786050895382,
+      "support": 1327
+    }
+  },
+  "confusion": [
+    [
+      4388,
+      285
+    ],
+    [
+      817,
+      510
+    ]
+  ],
+  "train_time_sec": 9.029911000000538,
+  "total_time_sec": 9.068604600000072,
+  "env": {
+    "torch": "2.14.0+cu126",
+    "numpy": "2.4.6",
+    "python": "3.14",
+    "device": "cpu",
+    "torch_num_threads": 6,
+    "deterministic_algorithms": true
+  },
+  "metrics_source": "metrics_and_intervals.metrics_all"
+}

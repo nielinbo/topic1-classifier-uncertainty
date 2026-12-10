@@ -1,0 +1,98 @@
+{
+  "project": "topic1-classifier-uncertainty",
+  "paths": {
+    "data_raw": "data/raw",
+    "data_processed": "data/processed",
+    "splits": "results/splits",
+    "predictions": "results/predictions",
+    "metrics": "results/metrics",
+    "tables": "results/tables",
+    "figures": "results/figures",
+    "logs": "results/logs",
+    "configs": "configs"
+  },
+  "split_seed": 2025,
+  "train_seeds": [0, 1, 2, 3, 4],
+  "primary_seed": 0,
+  "datasets": {
+    "fashion_mnist": {
+      "display_name": "FashionMNIST",
+      "n_train_official": 60000,
+      "n_test_official": 10000,
+      "n_train": 50000,
+      "n_exported_val": 10000,
+      "n_test": 10000,
+      "n_classes": 10,
+      "classes": ["T-shirt/top", "Trouser", "Pullover", "Dress", "Coat", "Sandal", "Shirt", "Sneaker", "Bag", "Ankle boot"],
+      "img_shape": [28, 28],
+      "in_dim": 784,
+      "source_url": "http://fashion-mnist.s3-website.eu-central-1.amazonaws.com/",
+      "license": "MIT (Zalando Research)",
+      "citation": "Xiao, Rasul & Vollgraf 2017, Fashion-MNIST"
+    },
+    "uci": {
+      "display_name": "UCI Default of Credit Card Clients",
+      "n_total": 30000,
+      "n_train": 21000,
+      "n_val": 3000,
+      "n_test": 6000,
+      "n_classes": 2,
+      "classes": ["No Default", "Default"],
+      "source_url": "https://archive.ics.uci.edu/dataset/350/default+of+credit+card+clients",
+      "license": "CC BY 4.0",
+      "citation": "Yeh & Lien 2009, default of credit card clients",
+      "id_column": "ID",
+      "label_column": "default payment next month",
+      "numeric_columns": [
+        "LIMIT_BAL", "AGE", "PAY_0", "PAY_2", "PAY_3", "PAY_4", "PAY_5", "PAY_6",
+        "BILL_AMT1", "BILL_AMT2", "BILL_AMT3", "BILL_AMT4", "BILL_AMT5", "BILL_AMT6",
+        "PAY_AMT1", "PAY_AMT2", "PAY_AMT3", "PAY_AMT4", "PAY_AMT5", "PAY_AMT6"
+      ],
+      "categorical_columns": ["SEX", "EDUCATION", "MARRIAGE"]
+    }
+  },
+  "models": {
+    "logreg": {"display_name": "Multinomial Logistic Regression", "arch": "linear"},
+    "mlp": {"display_name": "MLP", "arch": "mlp", "hidden_fashion_mnist": [256], "hidden_uci": [64, 32]}
+  },
+  "training": {
+    "optimizer": "adam",
+    "batch_size": 256,
+    "patience": 5,
+    "min_epochs": 3,
+    "max_epochs": {
+      "fashion_mnist": {"logreg": 25, "mlp": 30},
+      "uci": {"logreg": 100, "mlp": 150}
+    },
+    "hparam_grid": {
+      "lr": [0.001, 0.003],
+      "weight_decay": [0.0, 0.0001]
+    },
+    "num_threads": 6
+  },
+  "bootstrap": {
+    "B_main": 5000,
+    "B_curve": 500,
+    "B_curve_auc_ap": 200,
+    "seed": 20250101,
+    "percentiles": [2.5, 97.5],
+    "z_wilson": 1.959963984540054
+  },
+  "sample_size": {
+    "n_grid": {
+      "fashion_mnist": [100, 200, 500, 1000, 2000, 5000, 10000],
+      "uci": [100, 200, 500, 1000, 2000, 5000, 6000]
+    },
+    "R": {"accuracy": 500, "macro_f1": 500, "macro_auc": 200, "macro_ap": 200},
+    "B_curve": {"accuracy": 500, "macro_f1": 500, "macro_auc": 200, "macro_ap": 200},
+    "target_halfwidth": 0.03,
+    "target_power": 0.8,
+    "main_metric": {"fashion_mnist": "accuracy", "uci": "macro_f1"},
+    "exploratory_R": 1000
+  },
+  "prevalence": {
+    "pis": [0.05, 0.10, 0.22, 0.40],
+    "R": 200,
+    "seed": 20250101
+  }
+}

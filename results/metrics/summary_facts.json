@@ -1,0 +1,1804 @@
+{
+  "generated_by": "src/make_tables.py",
+  "generated_at": "2026-12-10T22:04:51+0800",
+  "spec": {
+    "sign_convention": "Delta = metric(MLP) - metric(LogReg)  (B - A)",
+    "seed_primary": 0,
+    "seeds_all": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "B_bootstrap": 5000,
+    "B_requested": 5000,
+    "bootstrap_percentiles": [
+      2.5,
+      97.5
+    ],
+    "wilson_z": 1.959963984540054,
+    "holm_family": [
+      "accuracy",
+      "macro_f1",
+      "macro_auc",
+      "macro_ap"
+    ],
+    "holm_family_size": 4,
+    "holm_scope": "seed 0 only (primary analysis); seeds 1-4 are training-randomness sensitivity rows",
+    "ci_interpretation": "confidence intervals reflect test-sample sampling uncertainty only, not retraining randomness",
+    "bootstrap_seed_rule": "config.bootstrap_seed(...) = first 4 bytes of sha256('20250101|parts...')",
+    "smoke_run": false,
+    "note_on_B": "main tables use B=5000"
+  },
+  "audit": {
+    "metrics_json_max_abs_diff": 0.0,
+    "point_estimates_recomputed_from_npz": true,
+    "prob_row_sum_max_dev": 4.8599815727357054e-08,
+    "delong_vs_macro_auc_max_abs_diff": 4.031561651185456e-08,
+    "holm_monotone": true,
+    "holm_max_le_1": true,
+    "holm_ge_raw": true,
+    "runtime_sec_without_io": 545.3330868999992,
+    "selfcheck": {
+      "n_checks": 13,
+      "n_passed": 13,
+      "all_passed": true,
+      "checks": [
+        {
+          "check": "table1_fashion_mnist_mlp_accuracy_vs_sklearn",
+          "passed": true,
+          "detail": "independent sklearn estimate = 0.8856000000, table value = 0.8856000000, |diff| = 0.00e+00",
+          "independent_estimate": 0.8856,
+          "table_value": 0.8856,
+          "abs_diff": 0.0
+        },
+        {
+          "check": "table1_fashion_mnist_logreg_macro_f1_vs_sklearn",
+          "passed": true,
+          "detail": "independent sklearn estimate = 0.8408409657, table value = 0.8408409657, |diff| = 0.00e+00",
+          "independent_estimate": 0.8408409657215946,
+          "table_value": 0.8408409657215946,
+          "abs_diff": 0.0
+        },
+        {
+          "check": "table1_uci_mlp_macro_auc_vs_sklearn",
+          "passed": true,
+          "detail": "independent sklearn estimate = 0.7727449016, table value = 0.7727449016, |diff| = 0.00e+00",
+          "independent_estimate": 0.7727449016468284,
+          "table_value": 0.7727449016468284,
+          "abs_diff": 0.0
+        },
+        {
+          "check": "wilson_interval_recomputed",
+          "passed": true,
+          "detail": "k=4859, n=6000, machine = [0.7997065584, 0.8195636248], re-derived = [0.7997065584, 0.8195636248]"
+        },
+        {
+          "check": "bootstrap_ci_reproducible",
+          "passed": true,
+          "detail": "uci/logreg/macro_f1 CI seed 1653888611: recomputed [0.6101852337, 0.6410204823] == cached [0.6101852337, 0.6410204823]"
+        },
+        {
+          "check": "mcnemar_delta_sign",
+          "passed": true,
+          "detail": "uci: (b-c)/n = (185-147)/6000 = +0.0063333333, table Delta = +0.0063333333 (Delta = acc_MLP - acc_LogReg)"
+        },
+        {
+          "check": "holm_invariants_fashion_mnist",
+          "passed": true,
+          "detail": "fam p_raw = ['4.655e-48', '0.0002', '0.0002', '0.0002'], p_holm = ['1.862e-47', '0.0005999', '0.0005999', '0.0005999'] (monotone, <=1, >=raw)"
+        },
+        {
+          "check": "holm_invariants_uci",
+          "passed": true,
+          "detail": "fam p_raw = ['0.04213', '0.0002', '4.955e-18', '0.0002'], p_holm = ['0.04213', '0.0005999', '1.982e-17', '0.0005999'] (monotone, <=1, >=raw)"
+        },
+        {
+          "check": "table1_csv_row_count",
+          "passed": true,
+          "detail": "table1_metrics_ci.csv: 20 rows (expected 20)"
+        },
+        {
+          "check": "table2_csv_row_count_and_holm_scope",
+          "passed": true,
+          "detail": "table2_paired_tests.csv: 53 rows, 8 non-empty p_holm (expected 8 = 2 datasets x 4 metrics at seed 0 only)"
+        },
+        {
+          "check": "tableA1_per_seed_fashion_mnist.csv_row_count",
+          "passed": true,
+          "detail": "10 rows (expected 10 = 2 models x 5 seeds, one row per model-seed with all five metric CIs as columns)"
+        },
+        {
+          "check": "tableA1_per_seed_uci.csv_row_count",
+          "passed": true,
+          "detail": "10 rows (expected 10 = 2 models x 5 seeds, one row per model-seed with all five metric CIs as columns)"
+        },
+        {
+          "check": "figures_exist",
+          "passed": true,
+          "detail": "both figures present in results\\figures"
+        }
+      ]
+    }
+  },
+  "datasets": {
+    "fashion_mnist": {
+      "display_name": "FashionMNIST",
+      "primary_metric": "accuracy",
+      "n_test": 10000,
+      "n_classes": 10,
+      "models": {
+        "logreg": {
+          "model_display": "LogReg",
+          "seed0": {
+            "accuracy": {
+              "estimate": 0.8406,
+              "ci_low": 0.8332949730925239,
+              "ci_high": 0.8476434472173713,
+              "ci_width": 0.01434847412484741
+            },
+            "macro_f1": {
+              "estimate": 0.8408409657215946,
+              "ci_low": 0.8338480035377088,
+              "ci_high": 0.8476867421851451,
+              "ci_width": 0.013838738647436233
+            },
+            "macro_auc": {
+              "estimate": 0.9834803666666667,
+              "ci_low": 0.9823688572222223,
+              "ci_high": 0.9845747391666665,
+              "ci_width": 0.0022058819444441546
+            },
+            "macro_ap": {
+              "estimate": 0.8965986657256966,
+              "ci_low": 0.890397807410166,
+              "ci_high": 0.9032123259314148,
+              "ci_width": 0.012814518521248708
+            },
+            "kappa": {
+              "estimate": 0.8228888888888889,
+              "ci_low": 0.8153333333333334,
+              "ci_high": 0.8303333333333334,
+              "ci_width": 0.015000000000000013
+            }
+          },
+          "per_seed_estimates": {
+            "accuracy": {
+              "seed0": 0.8406,
+              "seed1": 0.843,
+              "seed2": 0.8409,
+              "seed3": 0.8446,
+              "seed4": 0.8399
+            },
+            "macro_f1": {
+              "seed0": 0.8408409657215946,
+              "seed1": 0.8413841128885426,
+              "seed2": 0.8404834326228304,
+              "seed3": 0.8435370039081672,
+              "seed4": 0.8395896272473028
+            },
+            "macro_auc": {
+              "seed0": 0.9834803666666667,
+              "seed1": 0.9837882333333334,
+              "seed2": 0.9834853555555554,
+              "seed3": 0.9836951111111111,
+              "seed4": 0.9833184888888888
+            },
+            "macro_ap": {
+              "seed0": 0.8965986657256966,
+              "seed1": 0.8981363229540523,
+              "seed2": 0.8957869628085497,
+              "seed3": 0.8982333383082842,
+              "seed4": 0.8959456163899416
+            },
+            "kappa": {
+              "seed0": 0.8228888888888889,
+              "seed1": 0.8255555555555556,
+              "seed2": 0.8232222222222223,
+              "seed3": 0.8273333333333333,
+              "seed4": 0.822111111111111
+            }
+          },
+          "across_seeds": {
+            "accuracy": {
+              "mean": 0.8417999999999999,
+              "sd_ddof1": 0.0019455076458343788,
+              "min": 0.8399,
+              "max": 0.8446
+            },
+            "macro_f1": {
+              "mean": 0.8411670284776875,
+              "sd_ddof1": 0.0014769668274729195,
+              "min": 0.8395896272473028,
+              "max": 0.8435370039081672
+            },
+            "macro_auc": {
+              "mean": 0.983553511111111,
+              "sd_ddof1": 0.00018733380370975183,
+              "min": 0.9833184888888888,
+              "max": 0.9837882333333334
+            },
+            "macro_ap": {
+              "mean": 0.8969401812373048,
+              "sd_ddof1": 0.0011767237400371012,
+              "min": 0.8957869628085497,
+              "max": 0.8982333383082842
+            },
+            "kappa": {
+              "mean": 0.8242222222222221,
+              "sd_ddof1": 0.0021616751620381833,
+              "min": 0.822111111111111,
+              "max": 0.8273333333333333
+            }
+          }
+        },
+        "mlp": {
+          "model_display": "MLP",
+          "seed0": {
+            "accuracy": {
+              "estimate": 0.8856,
+              "ci_low": 0.87921287474316,
+              "ci_high": 0.8916909857133744,
+              "ci_width": 0.01247811097021434
+            },
+            "macro_f1": {
+              "estimate": 0.8859039667795008,
+              "ci_low": 0.8801789649478653,
+              "ci_high": 0.8916406236268852,
+              "ci_width": 0.011461658679019937
+            },
+            "macro_auc": {
+              "estimate": 0.9909779555555556,
+              "ci_low": 0.9901879152777778,
+              "ci_high": 0.9917299725,
+              "ci_width": 0.0015420572222221152
+            },
+            "macro_ap": {
+              "estimate": 0.9404510461905573,
+              "ci_low": 0.9357654580240793,
+              "ci_high": 0.9450228795839887,
+              "ci_width": 0.009257421559909385
+            },
+            "kappa": {
+              "estimate": 0.8728888888888888,
+              "ci_low": 0.8663333333333334,
+              "ci_high": 0.8796666666666667,
+              "ci_width": 0.013333333333333308
+            }
+          },
+          "per_seed_estimates": {
+            "accuracy": {
+              "seed0": 0.8856,
+              "seed1": 0.887,
+              "seed2": 0.8879,
+              "seed3": 0.8808,
+              "seed4": 0.8879
+            },
+            "macro_f1": {
+              "seed0": 0.8859039667795008,
+              "seed1": 0.8872334415710501,
+              "seed2": 0.88810129069703,
+              "seed3": 0.8795620575059516,
+              "seed4": 0.8875820867497097
+            },
+            "macro_auc": {
+              "seed0": 0.9909779555555556,
+              "seed1": 0.9911003777777777,
+              "seed2": 0.9911144333333333,
+              "seed3": 0.9906786777777778,
+              "seed4": 0.9911367444444444
+            },
+            "macro_ap": {
+              "seed0": 0.9404510461905573,
+              "seed1": 0.940762720827583,
+              "seed2": 0.9417613833595506,
+              "seed3": 0.9375991169619027,
+              "seed4": 0.9409110987732425
+            },
+            "kappa": {
+              "seed0": 0.8728888888888888,
+              "seed1": 0.8744444444444444,
+              "seed2": 0.8754444444444445,
+              "seed3": 0.8675555555555555,
+              "seed4": 0.8754444444444445
+            }
+          },
+          "across_seeds": {
+            "accuracy": {
+              "mean": 0.8858400000000002,
+              "sd_ddof1": 0.0029703535143144116,
+              "min": 0.8808,
+              "max": 0.8879
+            },
+            "macro_f1": {
+              "mean": 0.8856765686606483,
+              "sd_ddof1": 0.0035132992317039495,
+              "min": 0.8795620575059516,
+              "max": 0.88810129069703
+            },
+            "macro_auc": {
+              "mean": 0.9910016377777777,
+              "sd_ddof1": 0.00019078144929484748,
+              "min": 0.9906786777777778,
+              "max": 0.9911367444444444
+            },
+            "macro_ap": {
+              "mean": 0.9402970732225674,
+              "sd_ddof1": 0.0015843559342475816,
+              "min": 0.9375991169619027,
+              "max": 0.9417613833595506
+            },
+            "kappa": {
+              "mean": 0.8731555555555556,
+              "sd_ddof1": 0.003300392793682699,
+              "min": 0.8675555555555555,
+              "max": 0.8754444444444445
+            }
+          }
+        }
+      },
+      "paired_tests": {
+        "accuracy": {
+          "main_method": "McNemar exact",
+          "seed0": {
+            "delta": 0.04500000000000004,
+            "ci_low": 0.039000000000000035,
+            "ci_high": 0.051000000000000045,
+            "p_raw": 4.6554762542887694e-48,
+            "method": "McNemar exact",
+            "b": 718,
+            "c": 268,
+            "statistic": 204.4634888438134,
+            "p_holm": 1.8621905017155078e-47,
+            "p_bootstrap_sensitivity": 0.0001999600079984003
+          },
+          "per_seed": {
+            "seed0": {
+              "delta": 0.04500000000000004,
+              "ci_low": 0.039000000000000035,
+              "ci_high": 0.051000000000000045,
+              "p_raw": 4.6554762542887694e-48,
+              "method": "McNemar exact",
+              "b": 718,
+              "c": 268,
+              "statistic": 204.4634888438134,
+              "p_holm": 1.8621905017155078e-47,
+              "p_bootstrap_sensitivity": 0.0001999600079984003
+            },
+            "seed1": {
+              "delta": 0.04400000000000004,
+              "ci_low": 0.038197500000000016,
+              "ci_high": 0.04999999999999993,
+              "p_raw": 3.938818775602023e-47,
+              "method": "McNemar exact",
+              "b": 701,
+              "c": 261,
+              "statistic": 200.33367983367984,
+              "p_bootstrap_sensitivity": 0.0001999600079984003
+            },
+            "seed2": {
+              "delta": 0.04700000000000004,
+              "ci_low": 0.041000000000000036,
+              "ci_high": 0.053100000000000036,
+              "p_raw": 3.995940183936221e-52,
+              "method": "McNemar exact",
+              "b": 731,
+              "c": 261,
+              "statistic": 221.73487903225808,
+              "p_bootstrap_sensitivity": 0.0001999600079984003
+            },
+            "seed3": {
+              "delta": 0.03620000000000001,
+              "ci_low": 0.03059999999999996,
+              "ci_high": 0.04190000000000005,
+              "p_raw": 1.8117793805981357e-36,
+              "method": "McNemar exact",
+              "b": 604,
+              "c": 242,
+              "statistic": 154.0437352245863,
+              "p_bootstrap_sensitivity": 0.0001999600079984003
+            },
+            "seed4": {
+              "delta": 0.04800000000000004,
+              "ci_low": 0.04169999999999996,
+              "ci_high": 0.054199999999999915,
+              "p_raw": 2.1566397393064733e-52,
+              "method": "McNemar exact",
+              "b": 754,
+              "c": 274,
+              "statistic": 223.19163424124514,
+              "p_bootstrap_sensitivity": 0.0001999600079984003
+            }
+          },
+          "delta_across_seeds": {
+            "mean": 0.04404000000000004,
+            "sd_ddof1": 0.004659184477996136,
+            "min": 0.03620000000000001,
+            "max": 0.04800000000000004,
+            "n_positive": 5,
+            "n_seeds": 5,
+            "same_sign_all_seeds": true
+          },
+          "significant_after_holm": true
+        },
+        "macro_f1": {
+          "main_method": "paired bootstrap",
+          "seed0": {
+            "delta": 0.04506300105790617,
+            "ci_low": 0.039078762143454744,
+            "ci_high": 0.05116674778804229,
+            "p_raw": 0.0001999600079984003,
+            "method": "paired bootstrap",
+            "p_holm": 0.0005998800239952009
+          },
+          "per_seed": {
+            "seed0": {
+              "delta": 0.04506300105790617,
+              "ci_low": 0.039078762143454744,
+              "ci_high": 0.05116674778804229,
+              "p_raw": 0.0001999600079984003,
+              "method": "paired bootstrap",
+              "p_holm": 0.0005998800239952009
+            },
+            "seed1": {
+              "delta": 0.04584932868250746,
+              "ci_low": 0.039792285266863285,
+              "ci_high": 0.05169861451050293,
+              "p_raw": 0.0001999600079984003,
+              "method": "paired bootstrap"
+            },
+            "seed2": {
+              "delta": 0.047617858074199604,
+              "ci_low": 0.041466643385299165,
+              "ci_high": 0.05349024642038859,
+              "p_raw": 0.0001999600079984003,
+              "method": "paired bootstrap"
+            },
+            "seed3": {
+              "delta": 0.03602505359778441,
+              "ci_low": 0.030408553953881468,
+              "ci_high": 0.04179128231755068,
+              "p_raw": 0.0001999600079984003,
+              "method": "paired bootstrap"
+            },
+            "seed4": {
+              "delta": 0.04799245950240694,
+              "ci_low": 0.042009527116740955,
+              "ci_high": 0.05439408844940658,
+              "p_raw": 0.0001999600079984003,
+              "method": "paired bootstrap"
+            }
+          },
+          "delta_across_seeds": {
+            "mean": 0.04450954018296092,
+            "sd_ddof1": 0.004895922586102066,
+            "min": 0.03602505359778441,
+            "max": 0.04799245950240694,
+            "n_positive": 5,
+            "n_seeds": 5,
+            "same_sign_all_seeds": true
+          },
+          "significant_after_holm": true
+        },
+        "macro_auc": {
+          "main_method": "paired bootstrap",
+          "seed0": {
+            "delta": 0.007497588888888851,
+            "ci_low": 0.0067035316666667205,
+            "ci_high": 0.008307896666666639,
+            "p_raw": 0.0001999600079984003,
+            "method": "paired bootstrap",
+            "p_holm": 0.0005998800239952009
+          },
+          "per_seed": {
+            "seed0": {
+              "delta": 0.007497588888888851,
+              "ci_low": 0.0067035316666667205,
+              "ci_high": 0.008307896666666639,
+              "p_raw": 0.0001999600079984003,
+              "method": "paired bootstrap",
+              "p_holm": 0.0005998800239952009
+            },
+            "seed1": {
+              "delta": 0.00731214444444428,
+              "ci_low": 0.00656693944444448,
+              "ci_high": 0.008097092499999913,
+              "p_raw": 0.0001999600079984003,
+              "method": "paired bootstrap"
+            },
+            "seed2": {
+              "delta": 0.007629077777777882,
+              "ci_low": 0.006793161388888913,
+              "ci_high": 0.008458830277777907,
+              "p_raw": 0.0001999600079984003,
+              "method": "paired bootstrap"
+            },
+            "seed3": {
+              "delta": 0.006983566666666774,
+              "ci_low": 0.006253306666666602,
+              "ci_high": 0.007728822500000038,
+              "p_raw": 0.0001999600079984003,
+              "method": "paired bootstrap"
+            },
+            "seed4": {
+              "delta": 0.007818255555555598,
+              "ci_low": 0.006995466388888841,
+              "ci_high": 0.008661811666666639,
+              "p_raw": 0.0001999600079984003,
+              "method": "paired bootstrap"
+            }
+          },
+          "delta_across_seeds": {
+            "mean": 0.007448126666666677,
+            "sd_ddof1": 0.000318783770285649,
+            "min": 0.006983566666666774,
+            "max": 0.007818255555555598,
+            "n_positive": 5,
+            "n_seeds": 5,
+            "same_sign_all_seeds": true
+          },
+          "significant_after_holm": true
+        },
+        "macro_ap": {
+          "main_method": "paired bootstrap",
+          "seed0": {
+            "delta": 0.04385238046486073,
+            "ci_low": 0.039221881840738784,
+            "ci_high": 0.04825777084505816,
+            "p_raw": 0.0001999600079984003,
+            "method": "paired bootstrap",
+            "p_holm": 0.0005998800239952009
+          },
+          "per_seed": {
+            "seed0": {
+              "delta": 0.04385238046486073,
+              "ci_low": 0.039221881840738784,
+              "ci_high": 0.04825777084505816,
+              "p_raw": 0.0001999600079984003,
+              "method": "paired bootstrap",
+              "p_holm": 0.0005998800239952009
+            },
+            "seed1": {
+              "delta": 0.04262639787353073,
+              "ci_low": 0.03804880525292961,
+              "ci_high": 0.04691578966468635,
+              "p_raw": 0.0001999600079984003,
+              "method": "paired bootstrap"
+            },
+            "seed2": {
+              "delta": 0.04597442055100087,
+              "ci_low": 0.04133294739938993,
+              "ci_high": 0.05054980549697067,
+              "p_raw": 0.0001999600079984003,
+              "method": "paired bootstrap"
+            },
+            "seed3": {
+              "delta": 0.039365778653618455,
+              "ci_low": 0.03510566563587264,
+              "ci_high": 0.04350534615953536,
+              "p_raw": 0.0001999600079984003,
+              "method": "paired bootstrap"
+            },
+            "seed4": {
+              "delta": 0.04496548238330089,
+              "ci_low": 0.03998400511114356,
+              "ci_high": 0.049787476774604746,
+              "p_raw": 0.0001999600079984003,
+              "method": "paired bootstrap"
+            }
+          },
+          "delta_across_seeds": {
+            "mean": 0.04335689198526234,
+            "sd_ddof1": 0.002556713464969915,
+            "min": 0.039365778653618455,
+            "max": 0.04597442055100087,
+            "n_positive": 5,
+            "n_seeds": 5,
+            "same_sign_all_seeds": true
+          },
+          "significant_after_holm": true
+        }
+      },
+      "primary_metric_conclusion": {
+        "metric": "accuracy",
+        "logreg": {
+          "estimate": 0.8406,
+          "ci_low": 0.8332949730925239,
+          "ci_high": 0.8476434472173713
+        },
+        "mlp": {
+          "estimate": 0.8856,
+          "ci_low": 0.87921287474316,
+          "ci_high": 0.8916909857133744
+        },
+        "delta": 0.04500000000000004,
+        "delta_ci": [
+          0.039000000000000035,
+          0.051000000000000045
+        ],
+        "p_raw": 4.6554762542887694e-48,
+        "p_holm": 1.8621905017155078e-47,
+        "method": "McNemar exact",
+        "p_bootstrap_sensitivity": 0.0001999600079984003,
+        "significant_after_holm": true,
+        "delta_ci_excludes_zero": true,
+        "text": "FashionMNIST primary metric accuracy: LogReg 0.8406 [0.8333, 0.8476] vs MLP 0.8856 [0.8792, 0.8917]; Delta = +0.0450 (95% CI [+0.0390, +0.0510], McNemar exact p = 4.66e-48; Holm p = 1.86e-47). Difference is significant after Holm correction (alpha=0.05)."
+      }
+    },
+    "uci": {
+      "display_name": "UCI",
+      "primary_metric": "macro_f1",
+      "n_test": 6000,
+      "n_classes": 2,
+      "models": {
+        "logreg": {
+          "model_display": "LogReg",
+          "seed0": {
+            "accuracy": {
+              "estimate": 0.8098333333333333,
+              "ci_low": 0.7997065583704567,
+              "ci_high": 0.8195636248116135,
+              "ci_width": 0.019857066441156812
+            },
+            "macro_f1": {
+              "estimate": 0.6259251672203567,
+              "ci_low": 0.6101852336974124,
+              "ci_high": 0.6410204822709565,
+              "ci_width": 0.03083524857354414
+            },
+            "macro_auc": {
+              "estimate": 0.7167968242905136,
+              "ci_low": 0.6991531483029302,
+              "ci_high": 0.7337382365078549,
+              "ci_width": 0.034585088204924674
+            },
+            "macro_ap": {
+              "estimate": 0.6792635014153184,
+              "ci_low": 0.6635386609908425,
+              "ci_high": 0.6962187402192563,
+              "ci_width": 0.03268007922841387
+            },
+            "kappa": {
+              "estimate": 0.280975705255074,
+              "ci_low": 0.25214599819278677,
+              "ci_high": 0.3104499809160806,
+              "ci_width": 0.058303982723293846
+            }
+          },
+          "per_seed_estimates": {
+            "accuracy": {
+              "seed0": 0.8098333333333333,
+              "seed1": 0.8091666666666667,
+              "seed2": 0.8073333333333333,
+              "seed3": 0.81,
+              "seed4": 0.8105
+            },
+            "macro_f1": {
+              "seed0": 0.6259251672203567,
+              "seed1": 0.6280259641125732,
+              "seed2": 0.6155073385103105,
+              "seed3": 0.628808296633834,
+              "seed4": 0.6322901430203769
+            },
+            "macro_auc": {
+              "seed0": 0.7167968242905136,
+              "seed1": 0.7182235133253594,
+              "seed2": 0.7163577469117834,
+              "seed3": 0.7151696456950742,
+              "seed4": 0.7162569175550482
+            },
+            "macro_ap": {
+              "seed0": 0.6792635014153184,
+              "seed1": 0.679127952640325,
+              "seed2": 0.6786873466244899,
+              "seed3": 0.6785559327835371,
+              "seed4": 0.6788753915725622
+            },
+            "kappa": {
+              "seed0": 0.280975705255074,
+              "seed1": 0.28349100702992314,
+              "seed2": 0.26349958747057345,
+              "seed3": 0.28537294233899957,
+              "seed4": 0.29097149584851445
+            }
+          },
+          "across_seeds": {
+            "accuracy": {
+              "mean": 0.8093666666666668,
+              "sd_ddof1": 0.0012326574724733687,
+              "min": 0.8073333333333333,
+              "max": 0.8105
+            },
+            "macro_f1": {
+              "mean": 0.6261113818994902,
+              "sd_ddof1": 0.006356030113803076,
+              "min": 0.6155073385103105,
+              "max": 0.6322901430203769
+            },
+            "macro_auc": {
+              "mean": 0.7165609295555557,
+              "sd_ddof1": 0.0011055777201552327,
+              "min": 0.7151696456950742,
+              "max": 0.7182235133253594
+            },
+            "macro_ap": {
+              "mean": 0.6789020250072466,
+              "sd_ddof1": 0.000295078152427125,
+              "min": 0.6785559327835371,
+              "max": 0.6792635014153184
+            },
+            "kappa": {
+              "mean": 0.28086214758861694,
+              "sd_ddof1": 0.010379408493242795,
+              "min": 0.26349958747057345,
+              "max": 0.29097149584851445
+            }
+          }
+        },
+        "mlp": {
+          "model_display": "MLP",
+          "seed0": {
+            "accuracy": {
+              "estimate": 0.8161666666666667,
+              "ci_low": 0.8061643385388626,
+              "ci_high": 0.8257644067523626,
+              "ci_width": 0.01960006821350002
+            },
+            "macro_f1": {
+              "estimate": 0.6846224869694714,
+              "ci_low": 0.669016752624927,
+              "ci_high": 0.6991593300394314,
+              "ci_width": 0.030142577414504435
+            },
+            "macro_auc": {
+              "estimate": 0.7727449016468284,
+              "ci_low": 0.75823377526237,
+              "ci_high": 0.7877677642297597,
+              "ci_width": 0.02953398896738968
+            },
+            "macro_ap": {
+              "estimate": 0.7206490467760244,
+              "ci_low": 0.7054582767296008,
+              "ci_high": 0.7365776461287055,
+              "ci_width": 0.031119369399104646
+            },
+            "kappa": {
+              "estimate": 0.37754582628393163,
+              "ci_low": 0.34845369829612066,
+              "ci_high": 0.4065286777323969,
+              "ci_width": 0.058074979436276264
+            }
+          },
+          "per_seed_estimates": {
+            "accuracy": {
+              "seed0": 0.8161666666666667,
+              "seed1": 0.815,
+              "seed2": 0.8175,
+              "seed3": 0.8163333333333334,
+              "seed4": 0.8153333333333334
+            },
+            "macro_f1": {
+              "seed0": 0.6846224869694714,
+              "seed1": 0.6829721183022386,
+              "seed2": 0.6809808503535553,
+              "seed3": 0.6845587801718191,
+              "seed4": 0.6821350730859826
+            },
+            "macro_auc": {
+              "seed0": 0.7727449016468284,
+              "seed1": 0.7708358362611878,
+              "seed2": 0.7722780871239823,
+              "seed3": 0.7697429605305278,
+              "seed4": 0.7682444290671724
+            },
+            "macro_ap": {
+              "seed0": 0.7206490467760244,
+              "seed1": 0.7190871371305735,
+              "seed2": 0.7189567227701477,
+              "seed3": 0.7169562839728182,
+              "seed4": 0.7183279342446622
+            },
+            "kappa": {
+              "seed0": 0.37754582628393163,
+              "seed1": 0.37418637180884373,
+              "seed2": 0.372181505862315,
+              "seed3": 0.3775224603114081,
+              "seed4": 0.3729481454149096
+            }
+          },
+          "across_seeds": {
+            "accuracy": {
+              "mean": 0.8160666666666666,
+              "sd_ddof1": 0.0009761033642897695,
+              "min": 0.815,
+              "max": 0.8175
+            },
+            "macro_f1": {
+              "mean": 0.6830538617766134,
+              "sd_ddof1": 0.0015711138871562337,
+              "min": 0.6809808503535553,
+              "max": 0.6846224869694714
+            },
+            "macro_auc": {
+              "mean": 0.7707692429259397,
+              "sd_ddof1": 0.0018447366644216217,
+              "min": 0.7682444290671724,
+              "max": 0.7727449016468284
+            },
+            "macro_ap": {
+              "mean": 0.7187954249788453,
+              "sd_ddof1": 0.0013367884977175445,
+              "min": 0.7169562839728182,
+              "max": 0.7206490467760244
+            },
+            "kappa": {
+              "mean": 0.3748768619362816,
+              "sd_ddof1": 0.0025290427958453965,
+              "min": 0.372181505862315,
+              "max": 0.37754582628393163
+            }
+          }
+        }
+      },
+      "paired_tests": {
+        "accuracy": {
+          "main_method": "McNemar exact",
+          "seed0": {
+            "delta": 0.006333333333333413,
+            "ci_low": 0.0008333333333333526,
+            "ci_high": 0.011833333333333362,
+            "p_raw": 0.042129713088694655,
+            "method": "McNemar exact",
+            "b": 185,
+            "c": 147,
+            "statistic": 4.123493975903615,
+            "p_holm": 0.042129713088694655,
+            "p_bootstrap_sensitivity": 0.0268
+          },
+          "per_seed": {
+            "seed0": {
+              "delta": 0.006333333333333413,
+              "ci_low": 0.0008333333333333526,
+              "ci_high": 0.011833333333333362,
+              "p_raw": 0.042129713088694655,
+              "method": "McNemar exact",
+              "b": 185,
+              "c": 147,
+              "statistic": 4.123493975903615,
+              "p_holm": 0.042129713088694655,
+              "p_bootstrap_sensitivity": 0.0268
+            },
+            "seed1": {
+              "delta": 0.005833333333333246,
+              "ci_low": 0.0003291666666666346,
+              "ci_high": 0.011499999999999955,
+              "p_raw": 0.05991449463790081,
+              "method": "McNemar exact",
+              "b": 181,
+              "c": 146,
+              "statistic": 3.5351681957186543,
+              "p_bootstrap_sensitivity": 0.0452
+            },
+            "seed2": {
+              "delta": 0.010166666666666657,
+              "ci_low": 0.0043333333333333,
+              "ci_high": 0.015833333333333255,
+              "p_raw": 0.0006987548088074781,
+              "method": "McNemar exact",
+              "b": 188,
+              "c": 127,
+              "statistic": 11.428571428571429,
+              "p_bootstrap_sensitivity": 0.002
+            },
+            "seed3": {
+              "delta": 0.006333333333333302,
+              "ci_low": 0.0006666666666667014,
+              "ci_high": 0.011833333333333362,
+              "p_raw": 0.03722851659194958,
+              "method": "McNemar exact",
+              "b": 177,
+              "c": 139,
+              "statistic": 4.332278481012659,
+              "p_bootstrap_sensitivity": 0.0304
+            },
+            "seed4": {
+              "delta": 0.004833333333333356,
+              "ci_low": -0.0006666666666667043,
+              "ci_high": 0.010166666666666657,
+              "p_raw": 0.10406181452153981,
+              "method": "McNemar exact",
+              "b": 163,
+              "c": 134,
+              "statistic": 2.6397306397306397,
+              "p_bootstrap_sensitivity": 0.0892
+            }
+          },
+          "delta_across_seeds": {
+            "mean": 0.006699999999999995,
+            "sd_ddof1": 0.0020323768242025263,
+            "min": 0.004833333333333356,
+            "max": 0.010166666666666657,
+            "n_positive": 5,
+            "n_seeds": 5,
+            "same_sign_all_seeds": true
+          },
+          "significant_after_holm": true
+        },
+        "macro_f1": {
+          "main_method": "paired bootstrap",
+          "seed0": {
+            "delta": 0.05869731974911463,
+            "ci_low": 0.04669009862661802,
+            "ci_high": 0.0704224620154237,
+            "p_raw": 0.0001999600079984003,
+            "method": "paired bootstrap",
+            "p_holm": 0.0005998800239952009
+          },
+          "per_seed": {
+            "seed0": {
+              "delta": 0.05869731974911463,
+              "ci_low": 0.04669009862661802,
+              "ci_high": 0.0704224620154237,
+              "p_raw": 0.0001999600079984003,
+              "method": "paired bootstrap",
+              "p_holm": 0.0005998800239952009
+            },
+            "seed1": {
+              "delta": 0.05494615418966542,
+              "ci_low": 0.0433015542853428,
+              "ci_high": 0.06724224179402913,
+              "p_raw": 0.0001999600079984003,
+              "method": "paired bootstrap"
+            },
+            "seed2": {
+              "delta": 0.06547351184324479,
+              "ci_low": 0.05382227905795249,
+              "ci_high": 0.07734763874341286,
+              "p_raw": 0.0001999600079984003,
+              "method": "paired bootstrap"
+            },
+            "seed3": {
+              "delta": 0.055750483537985174,
+              "ci_low": 0.04422461846314265,
+              "ci_high": 0.06738162645650508,
+              "p_raw": 0.0001999600079984003,
+              "method": "paired bootstrap"
+            },
+            "seed4": {
+              "delta": 0.04984493006560575,
+              "ci_low": 0.03917211976829567,
+              "ci_high": 0.061102532544467965,
+              "p_raw": 0.0001999600079984003,
+              "method": "paired bootstrap"
+            }
+          },
+          "delta_across_seeds": {
+            "mean": 0.056942479877123156,
+            "sd_ddof1": 0.00573670973279137,
+            "min": 0.04984493006560575,
+            "max": 0.06547351184324479,
+            "n_positive": 5,
+            "n_seeds": 5,
+            "same_sign_all_seeds": true
+          },
+          "significant_after_holm": true
+        },
+        "macro_auc": {
+          "main_method": "DeLong",
+          "seed0": {
+            "delta": 0.055948077356314796,
+            "ci_low": 0.043351821806265387,
+            "ci_high": 0.06832408466214951,
+            "p_raw": 4.9550987917920274e-18,
+            "method": "DeLong",
+            "statistic": 8.65440035285824,
+            "p_holm": 1.982039516716811e-17,
+            "p_bootstrap_sensitivity": 0.0001999600079984003
+          },
+          "per_seed": {
+            "seed0": {
+              "delta": 0.055948077356314796,
+              "ci_low": 0.043351821806265387,
+              "ci_high": 0.06832408466214951,
+              "p_raw": 4.9550987917920274e-18,
+              "method": "DeLong",
+              "statistic": 8.65440035285824,
+              "p_holm": 1.982039516716811e-17,
+              "p_bootstrap_sensitivity": 0.0001999600079984003
+            },
+            "seed1": {
+              "delta": 0.052612322935828404,
+              "ci_low": 0.03983755789927255,
+              "ci_high": 0.06546276340812751,
+              "p_raw": 4.0434233905981733e-16,
+              "method": "DeLong",
+              "statistic": 8.137254453049199,
+              "p_bootstrap_sensitivity": 0.0001999600079984003
+            },
+            "seed2": {
+              "delta": 0.05592034021219883,
+              "ci_low": 0.042997144162677754,
+              "ci_high": 0.06912637349257898,
+              "p_raw": 5.294421754688277e-17,
+              "method": "DeLong",
+              "statistic": 8.379963281240967,
+              "p_bootstrap_sensitivity": 0.0001999600079984003
+            },
+            "seed3": {
+              "delta": 0.05457331483545358,
+              "ci_low": 0.04132739429205057,
+              "ci_high": 0.06814861900468477,
+              "p_raw": 3.391167183282732e-16,
+              "method": "DeLong",
+              "statistic": 8.15853348224364,
+              "p_bootstrap_sensitivity": 0.0001999600079984003
+            },
+            "seed4": {
+              "delta": 0.05198751151212422,
+              "ci_low": 0.040123512535173406,
+              "ci_high": 0.06385120812195184,
+              "p_raw": 4.031359626787269e-17,
+              "method": "DeLong",
+              "statistic": 8.411983106515555,
+              "p_bootstrap_sensitivity": 0.0001999600079984003
+            }
+          },
+          "delta_across_seeds": {
+            "mean": 0.05420831337038397,
+            "sd_ddof1": 0.001841886740830056,
+            "min": 0.05198751151212422,
+            "max": 0.055948077356314796,
+            "n_positive": 5,
+            "n_seeds": 5,
+            "same_sign_all_seeds": true
+          },
+          "significant_after_holm": true
+        },
+        "macro_ap": {
+          "main_method": "paired bootstrap",
+          "seed0": {
+            "delta": 0.04138554536070593,
+            "ci_low": 0.03206743345280771,
+            "ci_high": 0.05029529476232398,
+            "p_raw": 0.0001999600079984003,
+            "method": "paired bootstrap",
+            "p_holm": 0.0005998800239952009
+          },
+          "per_seed": {
+            "seed0": {
+              "delta": 0.04138554536070593,
+              "ci_low": 0.03206743345280771,
+              "ci_high": 0.05029529476232398,
+              "p_raw": 0.0001999600079984003,
+              "method": "paired bootstrap",
+              "p_holm": 0.0005998800239952009
+            },
+            "seed1": {
+              "delta": 0.03995918449024849,
+              "ci_low": 0.031352764182845286,
+              "ci_high": 0.049136386430313615,
+              "p_raw": 0.0001999600079984003,
+              "method": "paired bootstrap"
+            },
+            "seed2": {
+              "delta": 0.04026937614565773,
+              "ci_low": 0.031625052985429614,
+              "ci_high": 0.04904240589818683,
+              "p_raw": 0.0001999600079984003,
+              "method": "paired bootstrap"
+            },
+            "seed3": {
+              "delta": 0.03840035118928109,
+              "ci_low": 0.029506617364867573,
+              "ci_high": 0.04741979415261237,
+              "p_raw": 0.0001999600079984003,
+              "method": "paired bootstrap"
+            },
+            "seed4": {
+              "delta": 0.03945254267210008,
+              "ci_low": 0.030655604214693453,
+              "ci_high": 0.048403837025854095,
+              "p_raw": 0.0001999600079984003,
+              "method": "paired bootstrap"
+            }
+          },
+          "delta_across_seeds": {
+            "mean": 0.039893399971598666,
+            "sd_ddof1": 0.0010949581468587446,
+            "min": 0.03840035118928109,
+            "max": 0.04138554536070593,
+            "n_positive": 5,
+            "n_seeds": 5,
+            "same_sign_all_seeds": true
+          },
+          "significant_after_holm": true
+        }
+      },
+      "primary_metric_conclusion": {
+        "metric": "macro_f1",
+        "logreg": {
+          "estimate": 0.6259251672203567,
+          "ci_low": 0.6101852336974124,
+          "ci_high": 0.6410204822709565
+        },
+        "mlp": {
+          "estimate": 0.6846224869694714,
+          "ci_low": 0.669016752624927,
+          "ci_high": 0.6991593300394314
+        },
+        "delta": 0.05869731974911463,
+        "delta_ci": [
+          0.04669009862661802,
+          0.0704224620154237
+        ],
+        "p_raw": 0.0001999600079984003,
+        "p_holm": 0.0005998800239952009,
+        "method": "paired bootstrap",
+        "p_bootstrap_sensitivity": null,
+        "significant_after_holm": true,
+        "delta_ci_excludes_zero": true,
+        "text": "UCI primary metric macro_f1: LogReg 0.6259 [0.6102, 0.6410] vs MLP 0.6846 [0.6690, 0.6992]; Delta = +0.0587 (95% CI [+0.0467, +0.0704], paired bootstrap p = 0.0002; Holm p = 0.0006). Difference is significant after Holm correction (alpha=0.05)."
+      }
+    }
+  },
+  "sensitivity": {
+    "fashion_mnist_delong_ovr": {
+      "seed0_per_class": {
+        "T-shirt/top": {
+          "class_index": 0,
+          "class_name": "T-shirt/top",
+          "auc_a": 0.9822245555555558,
+          "auc_b": 0.9890213333333333,
+          "delta": 0.006796777777777541,
+          "statistic": 6.477158458484234,
+          "p": 9.346602413511348e-11
+        },
+        "Trouser": {
+          "class_index": 1,
+          "class_name": "Trouser",
+          "auc_a": 0.9976888888888891,
+          "auc_b": 0.9993342222222223,
+          "delta": 0.0016453333333332765,
+          "statistic": 2.5478480920756748,
+          "p": 0.010838965766397214
+        },
+        "Pullover": {
+          "class_index": 2,
+          "class_name": "Pullover",
+          "auc_a": 0.9717496666666667,
+          "auc_b": 0.9831911111111111,
+          "delta": 0.011441444444444393,
+          "statistic": 8.847881743124589,
+          "p": 8.919609382876237e-19
+        },
+        "Dress": {
+          "class_index": 3,
+          "class_name": "Dress",
+          "auc_a": 0.9881622222222222,
+          "auc_b": 0.9942634444444445,
+          "delta": 0.006101222222222313,
+          "statistic": 7.800490697019571,
+          "p": 6.166691377965634e-15
+        },
+        "Coat": {
+          "class_index": 4,
+          "class_name": "Coat",
+          "auc_a": 0.9750828888888889,
+          "auc_b": 0.9841433333333336,
+          "delta": 0.009060444444444649,
+          "statistic": 8.376094118739873,
+          "p": 5.471316343879024e-17
+        },
+        "Sandal": {
+          "class_index": 5,
+          "class_name": "Sandal",
+          "auc_a": 0.9979461111111112,
+          "auc_b": 0.9994047777777779,
+          "delta": 0.0014586666666667192,
+          "statistic": 6.441559445664236,
+          "p": 1.1825211485491373e-10
+        },
+        "Shirt": {
+          "class_index": 6,
+          "class_name": "Shirt",
+          "auc_a": 0.9318476666666669,
+          "auc_b": 0.9640350000000002,
+          "delta": 0.032187333333333346,
+          "statistic": 13.247646080695738,
+          "p": 4.655783072142715e-40
+        },
+        "Sneaker": {
+          "class_index": 7,
+          "class_name": "Sneaker",
+          "auc_a": 0.9968306666666669,
+          "auc_b": 0.998760888888889,
+          "delta": 0.0019302222222221666,
+          "statistic": 6.406906291761488,
+          "p": 1.4850202662417237e-10
+        },
+        "Bag": {
+          "class_index": 8,
+          "class_name": "Bag",
+          "auc_a": 0.9949621111111111,
+          "auc_b": 0.9992013333333334,
+          "delta": 0.004239222222222283,
+          "statistic": 3.778937649937993,
+          "p": 0.00015749885026634328
+        },
+        "Ankle boot": {
+          "class_index": 9,
+          "class_name": "Ankle boot",
+          "auc_a": 0.9983088888888889,
+          "auc_b": 0.998424111111111,
+          "delta": 0.00011522222222204448,
+          "statistic": 0.16267296673877918,
+          "p": 0.8707759328542418
+        }
+      },
+      "all_seeds": {
+        "seed0": {
+          "T-shirt/top": 9.346602413511348e-11,
+          "Trouser": 0.010838965766397214,
+          "Pullover": 8.919609382876237e-19,
+          "Dress": 6.166691377965634e-15,
+          "Coat": 5.471316343879024e-17,
+          "Sandal": 1.1825211485491373e-10,
+          "Shirt": 4.655783072142715e-40,
+          "Sneaker": 1.4850202662417237e-10,
+          "Bag": 0.00015749885026634328,
+          "Ankle boot": 0.8707759328542418
+        },
+        "seed1": {
+          "T-shirt/top": 8.302876300495104e-09,
+          "Trouser": 0.008248966016717303,
+          "Pullover": 3.4013759301251416e-19,
+          "Dress": 7.586362261528272e-14,
+          "Coat": 2.0696204456322934e-24,
+          "Sandal": 2.1110777601201423e-09,
+          "Shirt": 1.695425039292453e-40,
+          "Sneaker": 2.889210510002539e-10,
+          "Bag": 0.0005878643451355159,
+          "Ankle boot": 0.865173487848411
+        },
+        "seed2": {
+          "T-shirt/top": 1.7494042534032083e-09,
+          "Trouser": 0.007198624995447922,
+          "Pullover": 3.2162586863641736e-19,
+          "Dress": 2.1208418932930146e-14,
+          "Coat": 3.67183150301448e-24,
+          "Sandal": 1.721551160563451e-09,
+          "Shirt": 1.5409839421803582e-37,
+          "Sneaker": 1.7040015461015846e-10,
+          "Bag": 0.0036961786031073033,
+          "Ankle boot": 0.9484374597513228
+        },
+        "seed3": {
+          "T-shirt/top": 4.559326143135328e-11,
+          "Trouser": 0.0077831838919265725,
+          "Pullover": 5.766298466299093e-17,
+          "Dress": 1.951635618019558e-11,
+          "Coat": 3.1312999029099265e-23,
+          "Sandal": 9.837438779078132e-09,
+          "Shirt": 1.2764625637745435e-39,
+          "Sneaker": 8.79265798906991e-09,
+          "Bag": 0.00035680243858798134,
+          "Ankle boot": 0.7317951700352321
+        },
+        "seed4": {
+          "T-shirt/top": 1.1338999602177525e-10,
+          "Trouser": 0.003080619182767038,
+          "Pullover": 1.1791155098894088e-20,
+          "Dress": 2.7019417064874576e-14,
+          "Coat": 2.265773907919613e-17,
+          "Sandal": 1.9207995910270764e-10,
+          "Shirt": 6.04997696226651e-39,
+          "Sneaker": 3.083695790742325e-09,
+          "Bag": 0.00029875374174980764,
+          "Ankle boot": 0.6952841539152961
+        }
+      },
+      "seed0_min_p": 4.655783072142715e-40,
+      "seed0_n_classes_p_lt_0_05": 9,
+      "n_classes": 10
+    },
+    "uci_auc_bootstrap_seed0": {
+      "p": 0.0001999600079984003,
+      "delta": 0.055948077356314796,
+      "note": "paired bootstrap p for UCI macro-AUC (sensitivity method; main method is DeLong)"
+    }
+  },
+  "files": {
+    "tables": [
+      "results/tables/table1_metrics_ci.csv",
+      "results/tables/table1_metrics_ci.md",
+      "results/tables/table2_paired_tests.csv",
+      "results/tables/table2_paired_tests.md",
+      "results/tables/table3_hyperparams.csv",
+      "results/tables/table3_hyperparams.md",
+      "results/tables/table4_ranking.md",
+      "results/tables/tableA1_per_seed_fashion_mnist.csv",
+      "results/tables/tableA1_per_seed_fashion_mnist.md",
+      "results/tables/tableA1_per_seed_uci.csv",
+      "results/tables/tableA1_per_seed_uci.md"
+    ],
+    "figures": [
+      "results/figures/fig_forest_seeds.png",
+      "results/figures/fig_metrics_overview.png"
+    ],
+    "this_file": "results\\metrics\\summary_facts.json"
+  },
+  "cross_seed_summary": {
+    "note": "Delta = metric(MLP) - metric(LogReg), one value per training seed; the test set is fixed across seeds.",
+    "per_dataset_metric": {
+      "fashion_mnist": {
+        "accuracy": {
+          "mean": 0.04404000000000004,
+          "sd_ddof1": 0.004659184477996136,
+          "min": 0.03620000000000001,
+          "max": 0.04800000000000004,
+          "n_positive": 5,
+          "n_seeds": 5,
+          "same_sign_all_seeds": true
+        },
+        "macro_f1": {
+          "mean": 0.04450954018296092,
+          "sd_ddof1": 0.004895922586102066,
+          "min": 0.03602505359778441,
+          "max": 0.04799245950240694,
+          "n_positive": 5,
+          "n_seeds": 5,
+          "same_sign_all_seeds": true
+        },
+        "macro_auc": {
+          "mean": 0.007448126666666677,
+          "sd_ddof1": 0.000318783770285649,
+          "min": 0.006983566666666774,
+          "max": 0.007818255555555598,
+          "n_positive": 5,
+          "n_seeds": 5,
+          "same_sign_all_seeds": true
+        },
+        "macro_ap": {
+          "mean": 0.04335689198526234,
+          "sd_ddof1": 0.002556713464969915,
+          "min": 0.039365778653618455,
+          "max": 0.04597442055100087,
+          "n_positive": 5,
+          "n_seeds": 5,
+          "same_sign_all_seeds": true
+        }
+      },
+      "uci": {
+        "accuracy": {
+          "mean": 0.006699999999999995,
+          "sd_ddof1": 0.0020323768242025263,
+          "min": 0.004833333333333356,
+          "max": 0.010166666666666657,
+          "n_positive": 5,
+          "n_seeds": 5,
+          "same_sign_all_seeds": true
+        },
+        "macro_f1": {
+          "mean": 0.056942479877123156,
+          "sd_ddof1": 0.00573670973279137,
+          "min": 0.04984493006560575,
+          "max": 0.06547351184324479,
+          "n_positive": 5,
+          "n_seeds": 5,
+          "same_sign_all_seeds": true
+        },
+        "macro_auc": {
+          "mean": 0.05420831337038397,
+          "sd_ddof1": 0.001841886740830056,
+          "min": 0.05198751151212422,
+          "max": 0.055948077356314796,
+          "n_positive": 5,
+          "n_seeds": 5,
+          "same_sign_all_seeds": true
+        },
+        "macro_ap": {
+          "mean": 0.039893399971598666,
+          "sd_ddof1": 0.0010949581468587446,
+          "min": 0.03840035118928109,
+          "max": 0.04138554536070593,
+          "n_positive": 5,
+          "n_seeds": 5,
+          "same_sign_all_seeds": true
+        }
+      }
+    }
+  },
+  "external_analyses": {
+    "sample_size": {
+      "available": true,
+      "source": "results\\metrics\\sample_size_curves.json",
+      "generated_at": "2026-12-10 22:01:56",
+      "design": "stratified subsampling WITHOUT replacement on the frozen seed-0 predictions; both models share one subsample index vector; macro_f1/macro_auc/macro_ap CIs use the stratified percentile bootstrap with shared bootstrap indices across models",
+      "actual_R_used": {
+        "accuracy": 300,
+        "macro_f1": 300,
+        "macro_auc": 100,
+        "macro_ap": 100
+      },
+      "actual_B_used": {
+        "macro_f1": 500,
+        "macro_auc": 100,
+        "macro_ap": 100
+      },
+      "config_R": {
+        "accuracy": 500,
+        "macro_f1": 500,
+        "macro_auc": 200,
+        "macro_ap": 200
+      },
+      "config_B": {
+        "accuracy": 500,
+        "macro_f1": 500,
+        "macro_auc": 200,
+        "macro_ap": 200
+      },
+      "budget_degraded": true,
+      "budget_note": "Actual Monte-Carlo budget: R={'accuracy': 300, 'macro_f1': 300, 'macro_auc': 100, 'macro_ap': 100}, B={'accuracy': 500, 'macro_f1': 500, 'macro_auc': 100, 'macro_ap': 100}; config default would be R={'accuracy': 500, 'macro_f1': 500, 'macro_auc': 200, 'macro_ap': 200}, B={'accuracy': 500, 'macro_f1': 500, 'macro_auc': 200, 'macro_ap': 200}. REDUCED BUDGET (explicitly approved by the project lead for the overall runtime cap): the Monte-Carlo budget was lowered, and is reported verbatim here and in the paper; the precision target curve is unaffected in the mean, only its MC noise is slightly larger.",
+      "statistics_note": "CI = Wilson for accuracy, percentile stratified bootstrap for the other metrics; raw paired p-values per replicate; power = fraction of replicates with p < 0.05; n_precision = smallest n with mean main-metric CI half-width <= target_halfwidth; n_power = smallest n with power >= target_power.",
+      "datasets": {
+        "fashion_mnist": {
+          "main_metric": "accuracy",
+          "recommended_n": 500,
+          "insufficient": false,
+          "insufficient_reasons": [
+            "recommended_n = max(n_precision=500, n_power=500)"
+          ],
+          "n_precision": 500,
+          "n_power": 500,
+          "target_halfwidth": 0.03,
+          "target_power": 0.8,
+          "n_list": [
+            100,
+            200,
+            500,
+            1000,
+            2000,
+            5000,
+            10000
+          ],
+          "R": {
+            "accuracy": 300,
+            "macro_f1": 300,
+            "macro_auc": 100,
+            "macro_ap": 100
+          },
+          "B": {
+            "macro_f1": 500,
+            "macro_auc": 100,
+            "macro_ap": 100
+          },
+          "budget_note": "R/B taken from configs/config.json; precision criterion uses the MEAN HALF-width (ci_width_mean / 2) of the main metric's 95% CI; power criterion uses the raw paired-test p-value. Actual Monte-Carlo budget: R={'accuracy': 300, 'macro_f1': 300, 'macro_auc': 100, 'macro_ap': 100}, B={'accuracy': 500, 'macro_f1': 500, 'macro_auc': 100, 'macro_ap': 100}; config default would be R={'accuracy': 500, 'macro_f1': 500, 'macro_auc': 200, 'macro_ap': 200}, B={'accuracy': 500, 'macro_f1': 500, 'macro_auc': 200, 'macro_ap': 200}. REDUCED BUDGET (explicitly approved by the project lead for the overall runtime cap): the Monte-Carlo budget was lowered, and is reported verbatim here and in the paper; the precision target curve is unaffected in the mean, only its MC noise is slightly larger.",
+          "main_metric_ci_width_mean": {
+            "100": 0.1337571935857658,
+            "200": 0.09422381022999185,
+            "500": 0.0599572833773506,
+            "1000": 0.04242188861079728,
+            "2000": 0.02996169374816289,
+            "5000": 0.018975741929337785,
+            "10000": 0.013413292547530877
+          },
+          "main_metric_power": {
+            "100": 0.18,
+            "200": 0.44666666666666666,
+            "500": 0.8966666666666666,
+            "1000": 1.0,
+            "2000": 1.0,
+            "5000": 1.0,
+            "10000": 1.0
+          },
+          "budget_degraded": false,
+          "budget_matches_config": false
+        },
+        "uci": {
+          "main_metric": "macro_f1",
+          "recommended_n": 2000,
+          "insufficient": false,
+          "insufficient_reasons": [
+            "recommended_n = max(n_precision=2000, n_power=500)"
+          ],
+          "n_precision": 2000,
+          "n_power": 500,
+          "target_halfwidth": 0.03,
+          "target_power": 0.8,
+          "n_list": [
+            100,
+            200,
+            500,
+            1000,
+            2000,
+            5000,
+            6000
+          ],
+          "R": {
+            "accuracy": 300,
+            "macro_f1": 300,
+            "macro_auc": 100,
+            "macro_ap": 100
+          },
+          "B": {
+            "macro_f1": 500,
+            "macro_auc": 100,
+            "macro_ap": 100
+          },
+          "budget_note": "R/B taken from configs/config.json; precision criterion uses the MEAN HALF-width (ci_width_mean / 2) of the main metric's 95% CI; power criterion uses the raw paired-test p-value. Actual Monte-Carlo budget: R={'accuracy': 300, 'macro_f1': 300, 'macro_auc': 100, 'macro_ap': 100}, B={'accuracy': 500, 'macro_f1': 500, 'macro_auc': 100, 'macro_ap': 100}; config default would be R={'accuracy': 500, 'macro_f1': 500, 'macro_auc': 200, 'macro_ap': 200}, B={'accuracy': 500, 'macro_f1': 500, 'macro_auc': 200, 'macro_ap': 200}. REDUCED BUDGET (explicitly approved by the project lead for the overall runtime cap): the Monte-Carlo budget was lowered, and is reported verbatim here and in the paper; the precision target curve is unaffected in the mean, only its MC noise is slightly larger.",
+          "main_metric_ci_width_mean": {
+            "100": 0.2298014724176233,
+            "200": 0.16461842315922032,
+            "500": 0.1047100429355681,
+            "1000": 0.07448245384253316,
+            "2000": 0.05258490901716439,
+            "5000": 0.033287413302655895,
+            "6000": 0.030568831975891376
+          },
+          "main_metric_power": {
+            "100": 0.22,
+            "200": 0.52,
+            "500": 0.86,
+            "1000": 0.99,
+            "2000": 1.0,
+            "5000": 1.0,
+            "6000": 1.0
+          },
+          "budget_degraded": false,
+          "budget_matches_config": false
+        }
+      },
+      "matches_configured_budget": false,
+      "provisional": false,
+      "note": "FINAL curves, completed with a documented REDUCED Monte-Carlo budget (meta.budget_degraded=true): actual R={'accuracy': 300, 'macro_f1': 300, 'macro_auc': 100, 'macro_ap': 100}, B={'macro_f1': 500, 'macro_auc': 100, 'macro_ap': 100}; config default R={'accuracy': 500, 'macro_f1': 500, 'macro_auc': 200, 'macro_ap': 200}, B={'accuracy': 500, 'macro_f1': 500, 'macro_auc': 200, 'macro_ap': 200}. The mean precision curve is unaffected; only its Monte-Carlo noise is slightly larger. Cite the actual R/B in the methods section."
+    },
+    "ranking_reversal": {
+      "available": true,
+      "source": "results\\metrics\\ranking_reversal.json",
+      "note": "rank 1 = better; a reversal is flagged when each model wins at least one of accuracy/kappa/macro_f1/macro_ap in a given dataset x seed",
+      "metrics": [
+        "accuracy",
+        "kappa",
+        "macro_f1",
+        "macro_ap"
+      ],
+      "models": [
+        "logreg",
+        "mlp"
+      ],
+      "dataset_summary": {
+        "fashion_mnist": {
+          "seeds_available": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "reversal_seeds": [],
+          "reversal_count": 0,
+          "n_seeds": 5,
+          "winner_counts": {
+            "accuracy": {
+              "logreg": 0,
+              "mlp": 5,
+              "tie": 0
+            },
+            "kappa": {
+              "logreg": 0,
+              "mlp": 5,
+              "tie": 0
+            },
+            "macro_f1": {
+              "logreg": 0,
+              "mlp": 5,
+              "tie": 0
+            },
+            "macro_ap": {
+              "logreg": 0,
+              "mlp": 5,
+              "tie": 0
+            }
+          },
+          "direction_consistent": {
+            "accuracy": true,
+            "kappa": true,
+            "macro_f1": true,
+            "macro_ap": true
+          }
+        },
+        "uci": {
+          "seeds_available": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "reversal_seeds": [],
+          "reversal_count": 0,
+          "n_seeds": 5,
+          "winner_counts": {
+            "accuracy": {
+              "logreg": 0,
+              "mlp": 5,
+              "tie": 0
+            },
+            "kappa": {
+              "logreg": 0,
+              "mlp": 5,
+              "tie": 0
+            },
+            "macro_f1": {
+              "logreg": 0,
+              "mlp": 5,
+              "tie": 0
+            },
+            "macro_ap": {
+              "logreg": 0,
+              "mlp": 5,
+              "tie": 0
+            }
+          },
+          "direction_consistent": {
+            "accuracy": true,
+            "kappa": true,
+            "macro_f1": true,
+            "macro_ap": true
+          }
+        }
+      },
+      "conclusion": "FashionMNIST: 0 of 5 seeds show a ranking reversal; UCI: 0 of 5 seeds show a ranking reversal"
+    },
+    "prevalence": {
+      "available": true,
+      "source": "results\\metrics\\prevalence_sensitivity.json",
+      "dataset": "uci",
+      "pis": [
+        0.05,
+        0.1,
+        0.22,
+        0.4
+      ],
+      "R": 200,
+      "natural_prevalence": 0.22116666666666668,
+      "seed0_winner_by_pi": {
+        "0.05": {
+          "winner_by_metric": {
+            "accuracy": "logreg",
+            "kappa": "mlp",
+            "macro_f1": "mlp",
+            "macro_ap": "mlp"
+          },
+          "logreg_wins": [
+            "accuracy"
+          ],
+          "mlp_wins": [
+            "kappa",
+            "macro_f1",
+            "macro_ap"
+          ],
+          "reversal": true,
+          "accuracy_vs_macro_f1_disagree": true
+        },
+        "0.10": {
+          "winner_by_metric": {
+            "accuracy": "logreg",
+            "kappa": "mlp",
+            "macro_f1": "mlp",
+            "macro_ap": "mlp"
+          },
+          "logreg_wins": [
+            "accuracy"
+          ],
+          "mlp_wins": [
+            "kappa",
+            "macro_f1",
+            "macro_ap"
+          ],
+          "reversal": true,
+          "accuracy_vs_macro_f1_disagree": true
+        },
+        "0.22": {
+          "winner_by_metric": {
+            "accuracy": "mlp",
+            "kappa": "mlp",
+            "macro_f1": "mlp",
+            "macro_ap": "mlp"
+          },
+          "logreg_wins": [],
+          "mlp_wins": [
+            "accuracy",
+            "kappa",
+            "macro_f1",
+            "macro_ap"
+          ],
+          "reversal": false,
+          "accuracy_vs_macro_f1_disagree": false
+        },
+        "0.40": {
+          "winner_by_metric": {
+            "accuracy": "mlp",
+            "kappa": "mlp",
+            "macro_f1": "mlp",
+            "macro_ap": "mlp"
+          },
+          "logreg_wins": [],
+          "mlp_wins": [
+            "accuracy",
+            "kappa",
+            "macro_f1",
+            "macro_ap"
+          ],
+          "reversal": false,
+          "accuracy_vs_macro_f1_disagree": false
+        }
+      },
+      "seed0_deltas_mlp_minus_logreg": {
+        "0.05": {
+          "accuracy": -0.022767385115900818,
+          "kappa": 0.023275218150631244,
+          "macro_f1": 0.010660891214924195,
+          "macro_ap": 0.019233022054278903,
+          "macro_auc": 0.05712447533828935
+        },
+        "0.10": {
+          "accuracy": -0.014208397534668626,
+          "kappa": 0.059604449659498626,
+          "macro_f1": 0.032826018962619274,
+          "macro_ap": 0.02792232980193088,
+          "macro_auc": 0.055533262661285
+        },
+        "0.22": {
+          "accuracy": 0.006135035887164464,
+          "kappa": 0.09636706810922191,
+          "macro_f1": 0.05852062218994225,
+          "macro_ap": 0.041314646490031026,
+          "macro_auc": 0.05597686090663223
+        },
+        "0.40": {
+          "accuracy": 0.03681489297558038,
+          "kappa": 0.10975602945115648,
+          "macro_f1": 0.07765304511631632,
+          "macro_ap": 0.0531766391937295,
+          "macro_auc": 0.05579147622059044
+        }
+      },
+      "direction_consistent_all_seeds": {
+        "0.05": {
+          "accuracy": true,
+          "kappa": true,
+          "macro_f1": true,
+          "macro_ap": true,
+          "macro_auc": true
+        },
+        "0.10": {
+          "accuracy": true,
+          "kappa": true,
+          "macro_f1": true,
+          "macro_ap": true,
+          "macro_auc": true
+        },
+        "0.22": {
+          "accuracy": true,
+          "kappa": true,
+          "macro_f1": true,
+          "macro_ap": true,
+          "macro_auc": true
+        },
+        "0.40": {
+          "accuracy": true,
+          "kappa": true,
+          "macro_f1": true,
+          "macro_ap": true,
+          "macro_auc": true
+        }
+      },
+      "all_seed_directions_consistent": true,
+      "note": "Frozen models and predicted probabilities: only the test-set class prior (positive prevalence) is changed by stratified resampling WITHOUT replacement. The total n is the largest value <= N_test compatible with the requested prevalence and the available numbers of positives/negatives; extreme priors truncate the test set (recorded per pi).",
+      "ranking_note": "At the natural test-set prevalence there is no ranking reversal (see results/metrics/ranking_reversal.json); reversals appear only when the prior is shifted, and are summarised in seed0_reversal_by_pi.",
+      "conclusion": "Natural test-set prevalence: no ranking reversal (MLP wins all four ranking metrics in all 5 seeds). pi=5%: accuracy flips to LogReg (Delta_acc=-0.0228) while kappa/macro_f1/macro_ap/macro_auc stay MLP -> ranking reversal; pi=10%: accuracy flips to LogReg (Delta_acc=-0.0142) while kappa/macro_f1/macro_ap/macro_auc stay MLP -> ranking reversal; pi=22%: no reversal (MLP wins all four ranking metrics); pi=40%: no reversal (MLP wins all four ranking metrics)."
+    }
+  }
+}
